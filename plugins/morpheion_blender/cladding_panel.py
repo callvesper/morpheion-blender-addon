@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Build and inspect inner or outer layers from the supplied mesh or assembly table."""
 
-import json
+from . import json_io as json
 
 import bpy
 from bpy.props import (

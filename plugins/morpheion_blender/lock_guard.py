@@ -134,7 +134,7 @@ def evaluated(obj, dg, unit):
 
 
 def selected(c):
-    import json
+    from . import json_io as json
 
     from .lock_mesh import OWNER, SOURCE
     from .locks import describe

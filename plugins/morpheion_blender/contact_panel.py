@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Read-only surface contacts in the active Blender view. Escape cancels a running sweep."""
 
-import json
+from . import json_io as json
 from pathlib import Path
 
 import bpy

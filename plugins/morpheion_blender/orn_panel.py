@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Build, adjust and place explicitly selected mesh ornaments."""
 
-import json
+from . import json_io as json
 from pathlib import Path
 
 import bpy

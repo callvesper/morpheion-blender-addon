@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Switch between evaluated pose states of an explicitly selected exported assembly."""
 
-import json
+from . import json_io as json
 import numpy as np
 from .actuator import PREFIX
 from .core import check

@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Non-destructive 3D drag session. Only Enter writes a list to the clipboard."""
 
-import json
+from . import json_io as json
 import bpy
 import numpy as np
 from bpy_extras import view3d_utils as views

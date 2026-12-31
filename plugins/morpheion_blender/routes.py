@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (c) 2026 FormKit Studio contributors
 from math import isfinite
-import json,re
+import re
+from . import json_io as json
 from .core import check
 
 

@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Inspect a pixel in a known camera view without touching the selected set."""
 
-import json
+from . import json_io as json
 import math
 
 import bpy

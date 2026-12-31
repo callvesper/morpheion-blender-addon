@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Hair authoring for one explicitly chosen guide layer. Import only inert JSON."""
 
-import json
+from . import json_io as json
 from pathlib import Path
 
 import bpy

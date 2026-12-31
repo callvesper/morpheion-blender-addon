@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Sidebar workflow. The current object and explicit fields are the only inputs."""
 
-import json
+from . import json_io as json
 
 import bpy
 from bpy.props import (

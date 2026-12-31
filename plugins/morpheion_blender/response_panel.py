@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Side panel for trial, confirmation, inspection and independent rollback."""
 
-import json
+from . import json_io as json
 from pathlib import Path
 
 import bpy

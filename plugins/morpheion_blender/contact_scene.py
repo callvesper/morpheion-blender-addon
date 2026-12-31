@@ -283,7 +283,7 @@ class Inspection:
 
 def native(c, objects, spec):
     """Resolve named assemblies and explicitly requested mesh regions."""
-    import json
+    from . import json_io as json
 
     from .orn_mesh import OWNER, SOURCE
     from .ornament import Assembly

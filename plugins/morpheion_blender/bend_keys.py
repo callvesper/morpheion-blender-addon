@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """A native, removable additive action. Never replaces a user's existing shape-key action."""
 
-import json
+from . import json_io as json
 
 import bpy
 import numpy as np

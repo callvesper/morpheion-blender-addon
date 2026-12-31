@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """A verified shared field above existing rig, garment and hem operations."""
 
-import json
+from . import json_io as json
 
 import numpy as np
 

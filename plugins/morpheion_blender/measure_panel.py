@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Display a measured closest pair or planar loop on explicitly selected evaluated meshes."""
 
-import json
+from . import json_io as json
 import bpy
 import numpy as np
 from bpy.props import EnumProperty, IntProperty, PointerProperty

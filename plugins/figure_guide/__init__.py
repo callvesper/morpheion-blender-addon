@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (c) 2026 FormKit Studio contributors
-import json
+from . import json_io as json
 
 bl_info = {
     "name": "造型台 · 人体结构建议",

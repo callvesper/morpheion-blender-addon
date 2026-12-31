@@ -3,7 +3,7 @@
 """Independent workbench import, UV editing and rollback."""
 
 from pathlib import Path
-import json
+from . import json_io as json
 import bpy
 from bpy.props import BoolProperty, EnumProperty, FloatProperty, PointerProperty, StringProperty
 from .core import check

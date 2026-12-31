@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (c) 2026 FormKit Studio contributors
 """Explicit preview and installation of a checked, single-part independent recipe."""
-import json
+from . import json_io as json
 import bpy
 import numpy as np
 from bpy.props import BoolProperty,EnumProperty,FloatProperty,FloatVectorProperty,IntProperty,PointerProperty

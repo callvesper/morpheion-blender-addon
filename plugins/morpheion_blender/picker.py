@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Select real source vertices only when evaluated point order is unambiguous."""
 
-import json
+from . import json_io as json
 
 import bpy
 import numpy as np

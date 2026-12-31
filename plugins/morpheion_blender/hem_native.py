@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """An additional linear displacement stream, after any verified inbetween correction."""
 
-import json
+from . import json_io as json
 
 import bpy
 import numpy as np

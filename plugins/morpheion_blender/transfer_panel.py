@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Trial, inspect and roll back one dynamic garment transfer in the current scene."""
 
-import json
+from . import json_io as json
 
 import bpy
 import numpy as np

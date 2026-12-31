@@ -9,6 +9,12 @@
 | 造型台 | 截面放样、曲面调整、几何测量与复查 | [morpheion-blender-4.5-0.0.1.zip](https://github.com/callvesper/morpheion-blender-addon/releases/download/4.5-0.0.1/morpheion-blender-4.5-0.0.1.zip) | [morpheion_blender](plugins/morpheion_blender/) |
 | 人体结构建议 | 按已知尺寸查询参考比例，导入导出分区预制 | [figure-guide-4.5-0.0.1.zip](https://github.com/callvesper/morpheion-blender-addon/releases/download/4.5-0.0.1/figure-guide-4.5-0.0.1.zip) | [figure_guide](plugins/figure_guide/) |
 
+## JSON 键名
+
+新配方和报告统一使用 ASCII 键名。[旋钮示例](tests/fixtures/knob.json)用 `cross_sections` 表示截面，`ring_points` 表示每环点数，`segments` 表示分段数，`capped` 控制封口。对象名称等文本值保留原语言。当前源码兼容读取旧中文键，同一字段的新旧键并存时会报错。[字段表](plugins/morpheion_blender/json_io.py)列出固定键名。未收录的非 ASCII 动态键使用 `__utf8_` 前缀和 UTF-8 十六进制编码，可无损还原。
+
+**Blender 兼容性**　已发布的 4.5-0.0.1 使用旧格式。读取新配方请在[插件仓库](https://github.com/callvesper/morpheion-blender-addon)的 main 分支运行 `python3 -B build.py`，再从磁盘安装。已发布的 ZIP 可使用[旧版旋钮配方](https://github.com/callvesper/morpheion-blender-addon/blob/4.5-0.0.1/tests/fixtures/knob.json)。
+
 ## 安装
 
 1. 从上表或 [Release 4.5-0.0.1](https://github.com/callvesper/morpheion-blender-addon/releases/tag/4.5-0.0.1) 下载插件 ZIP，无需解压。文件名中的 `4.5-0.0.1` 依次表示 Blender 版本和插件版本。

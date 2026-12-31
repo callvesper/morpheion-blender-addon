@@ -4,7 +4,7 @@
 A verified group correction, if any, stays intact under the new layer.
 """
 
-import json
+from . import json_io as json
 
 from . import cohort_drive, cohort_scene, hem_native, interpose_delta
 from .core import check

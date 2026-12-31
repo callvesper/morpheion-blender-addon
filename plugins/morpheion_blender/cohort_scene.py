@@ -3,7 +3,7 @@
 """Shared rigid interframe corrections for explicitly supplied moving meshes."""
 
 import hashlib
-import json
+from . import json_io as json
 
 import numpy as np
 

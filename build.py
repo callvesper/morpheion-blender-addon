@@ -4,12 +4,19 @@ import argparse
 import ast
 import hashlib
 import io
+import json
 from pathlib import Path
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "downloads"
 PACKAGES = {"morpheion_agentkit": "morpheion-blender", "figure_guide": "figure-guide"}
+
+
+def ascii_keys(pairs):
+    if any(not key.isascii() for key, _ in pairs) or len(dict(pairs)) != len(pairs):
+        raise ValueError("Expected unique ASCII JSON keys")
+    return dict(pairs)
 
 
 def pack(module):
@@ -30,6 +37,8 @@ def pack(module):
         if path.is_symlink() or not path.is_file():
             raise ValueError(path)
         data = path.read_bytes()
+        if path.suffix == ".json":
+            json.loads(data, object_pairs_hook=ascii_keys)
         if path.suffix == ".py":
             if not data.startswith(b"# SPDX-License-Identifier: GPL-3.0-or-later\n"):
                 raise ValueError(path)
@@ -51,6 +60,10 @@ def main():
     args = argparse.ArgumentParser()
     args.add_argument("--check", action="store_true")
     check = args.parse_args().check
+    for fixture in (ROOT / "tests/fixtures").glob("*.json"):
+        json.loads(fixture.read_bytes(), object_pairs_hook=ascii_keys)
+    if (ROOT / "plugins/figure_guide/json_io.py").read_bytes() != (ROOT / "plugins/morpheion_blender/json_io.py").read_bytes():
+        raise ValueError("The independent installers must use the same JSON schema")
     archives = dict(pack(module) for module in PACKAGES)
     if not check:
         OUT.mkdir(exist_ok=True)

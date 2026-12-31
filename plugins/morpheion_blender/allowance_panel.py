@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Trial, inspect and roll back one dynamic garment allowance in the current scene."""
 
-import json
+from . import json_io as json
 
 import bpy
 from bpy.props import (

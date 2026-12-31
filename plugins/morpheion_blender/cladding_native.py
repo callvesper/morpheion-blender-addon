@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Link an editable polygon layer to positions of an evaluated mesh without altering the latter."""
 
-import json
+from . import json_io as json
 
 import bpy
 import numpy as np

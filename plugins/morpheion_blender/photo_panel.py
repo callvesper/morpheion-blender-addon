@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Operate on explicit selected geometry or on a supplied camera and lighting document."""
 
-import json
+from . import json_io as json
 from pathlib import Path
 
 import bpy

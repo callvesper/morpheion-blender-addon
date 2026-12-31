@@ -2,7 +2,8 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Read-only snapshot of a single active object plus an explicit pair export."""
 
-import hashlib, json, tempfile
+import hashlib, tempfile
+from . import json_io as json
 from pathlib import Path
 import numpy as np
 import bpy

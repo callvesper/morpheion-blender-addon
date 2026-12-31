@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Local, transient multi-handle previews. Only an explicit apply edits a standalone part."""
 
-import json
+from . import json_io as json
 import re
 
 import bpy

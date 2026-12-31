@@ -156,7 +156,7 @@ class Panel(bpy.types.Panel):
     bl_region_type = "UI"
 
     def draw(self, c):
-        import json
+        from . import json_io as json
 
         o = c.window_manager.morpheion_agentkit_interpose
         ui = self.layout

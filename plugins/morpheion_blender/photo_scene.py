@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """A lighting-only duplicate scene. Share the supplied geometry, keep the source rig and camera alive."""
 
-import json
+from . import json_io as json
 import math
 
 import bpy

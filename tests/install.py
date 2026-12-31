@@ -10,7 +10,20 @@ assert "FINISHED" in bpy.ops.preferences.addon_install(
 )
 assert "FINISHED" in bpy.ops.preferences.addon_enable(module="figure_guide")
 import figure_guide as m
+from figure_guide import json_io
 from figure_guide.bridge import Bridge
+
+
+def check_keys(pairs):
+    assert all(k.isascii() for k, _ in pairs) and len(dict(pairs)) == len(pairs)
+    return dict(pairs)
+
+
+def read_export(path):
+    raw = path.read_bytes()
+    json.loads(raw, object_pairs_hook=check_keys)
+    return json_io.loads(raw)
+
 
 assert (
     Bridge(
@@ -64,7 +77,7 @@ with tempfile.TemporaryDirectory() as tmp:
     p.waist_gain = 0.5
     dest = Path(tmp) / "torso.json"
     assert "FINISHED" in ops.torso_export(filepath=str(dest))
-    assert json.loads(dest.read_text()) == m.torso.stroke(g.read(spec), (1, .5, 1))
+    assert read_export(dest) == m.torso.stroke(g.read(spec), (1, .5, 1))
     saved = p.torso_data
     try:
         ops.torso_load(filepath=str(dest))
@@ -77,14 +90,14 @@ with tempfile.TemporaryDirectory() as tmp:
     p.calf_gain = .25
     out = Path(tmp) / "leg.json"
     assert "FINISHED" in ops.torso_export(filepath=str(out))
-    assert json.loads(out.read_text()) == m.torso.leg(g.read(leg), (.25, 1, 1))
+    assert read_export(out) == m.torso.leg(g.read(leg), (.25, 1, 1))
     p.part = "上肢"
     arm = src / "tests/fixtures/arms.json"
     assert "FINISHED" in ops.torso_load(filepath=str(arm))
     p.upper_arm_gain = .75
     out = Path(tmp) / "arm.json"
     assert "FINISHED" in ops.torso_export(filepath=str(out))
-    assert json.loads(out.read_text()) == m.torso.arm(g.read(arm), (1, 1, .75))
+    assert read_export(out) == m.torso.arm(g.read(arm), (1, 1, .75))
     assert p.calf_gain == .25
     p.part = "躯干"
     assert p.torso_data == saved and p.waist_gain == 0.5
@@ -94,17 +107,18 @@ with tempfile.TemporaryDirectory() as tmp:
     p.femur = 600
     dst = Path(tmp) / "grid.json"
     assert "FINISHED" in ops.hip_export(filepath=str(dst))
-    grid = json.loads(dst.read_text())
+    grid = read_export(dst)
     assert len(grid["局部曲面"]) == 41 and grid["随动系数"][-2:] == [0.5, 0.0]
     assert abs(grid["桥面"][64][1] - 102) < 1e-5
     path = Path(tmp) / "guide.json"
     ops.export(filepath=str(path))
     d = g.load(path)
+    assert read_export(path) == d
     assert d == g.load(src / "plugins/figure_guide/catalog.json")
     d["风格"][0] = "自定义"
     for row in d["数据"]:
         row["风格"] = "自定义"
-    path.write_text(json.dumps(d, ensure_ascii=False))
+    path.write_text(json_io.dumps(d, ensure_ascii=False))
     ops.load(filepath=str(path))
     assert p.style == "自定义" and m.query(p)["结果"]
     path.write_text("{}")
@@ -143,8 +157,9 @@ part = bpy.context.active_object
 mesh = part.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
 mesh.calc_loop_triangles()
 assert len(mesh.loop_triangles) == 5472
-changed = json.loads(knob)
-changed["截面"][-1][0] = 35
+changed = json.loads(knob, object_pairs_hook=check_keys)
+assert set(changed) == {"cross_sections", "ring_points", "segments", "capped"}
+changed["cross_sections"][-1][0] = 35
 assert "FINISHED" in loft(action="UPDATE", recipe=json.dumps(changed, ensure_ascii=False))
 assert abs(bpy.context.active_object.dimensions.z - 0.035) < 1e-6
 assert "FINISHED" in loft(action="REVERT")

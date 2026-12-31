@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """A reversible allowance layer above absolute cloth keys, inbetweens, or a fitted hem."""
 
-import json
+from . import json_io as json
 
 import numpy as np
 

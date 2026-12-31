@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Audition a fitted joint section on a selected body or an explicit plan."""
 
-import json
+from . import json_io as json
 
 import bpy
 from bpy.props import (

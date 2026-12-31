@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Mount new ornament meshes on an existing deform bone. Keep the original carrier's clock."""
 
-import json
+from . import json_io as json
 
 import numpy as np
 

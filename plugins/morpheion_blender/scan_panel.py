@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Read the active evaluated mesh only on explicit request. Results are snapshots."""
 
-import json
+from . import json_io as json
 from math import isfinite
 from pathlib import Path
 import bpy

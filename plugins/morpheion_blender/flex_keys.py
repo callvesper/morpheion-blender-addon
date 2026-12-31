@@ -6,7 +6,7 @@ The owner's shape keys, UV, paint registration and armature action are never
 edited. Original pose and time ledgers are restored only after a full dry undo.
 """
 
-import json
+from . import json_io as json
 
 import bpy
 import numpy as np

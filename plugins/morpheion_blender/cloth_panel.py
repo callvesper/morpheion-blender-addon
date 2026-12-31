@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Explicitly loaded chart groups. Editing affects just the selected pair."""
 
-import json
+from . import json_io as json
 from pathlib import Path
 
 import bpy

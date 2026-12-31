@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Scene-local candidate shelf. Reads only an explicitly chosen file or the selected rest faces."""
 
-import json
+from . import json_io as json
 from pathlib import Path
 
 import bpy

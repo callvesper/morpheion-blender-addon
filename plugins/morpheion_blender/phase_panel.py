@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Probe an explicit movement table. The only allowed scene change is navigation."""
 
-import json
+from . import json_io as json
 import math
 
 import bpy

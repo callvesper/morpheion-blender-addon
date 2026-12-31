@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Non-destructive multi-layer grooming from explicit paths or selected layers."""
 
-import json
+from . import json_io as json
 from copy import deepcopy
 
 import bpy

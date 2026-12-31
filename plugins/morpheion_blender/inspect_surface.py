@@ -269,7 +269,7 @@ def scan(p, f, *, protected=None, occluded=None, fields=False, conditions=""):
 
 
 def condition_key(regions, view):
-    import json
+    from . import json_io as json
 
     return json.dumps(
         [view, [[float(x) for x in ball] for ball in regions]], allow_nan=False, separators=(",", ":")

@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Colour sampling, UV inspection and reversible object material overrides."""
 
-import json
+from . import json_io as json
 from pathlib import Path
 
 import bpy

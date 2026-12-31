@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Transient inspection of the active evaluated object. Does not write mesh attributes."""
 
-import json
+from . import json_io as json
 import bpy
 import numpy as np
 from bpy.props import EnumProperty, StringProperty, PointerProperty

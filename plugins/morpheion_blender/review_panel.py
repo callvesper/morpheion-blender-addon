@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Read-only overlays from an explicitly chosen transfer review. Never edit the source mesh."""
 
-import json
+from . import json_io as json
 
 import bpy
 from bpy.props import BoolProperty, EnumProperty, PointerProperty, StringProperty

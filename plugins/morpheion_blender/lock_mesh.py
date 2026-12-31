@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Blender-native meshes and editable poly guides. No implicit source scene."""
 
-import json
+from . import json_io as json
 from hashlib import sha256
 
 import bpy

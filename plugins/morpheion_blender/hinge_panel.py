@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Blender sidebar for the current mesh and an explicitly configured material window."""
 
-import json
+from . import json_io as json
 
 import bpy
 from bpy.props import (

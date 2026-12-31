@@ -2,7 +2,7 @@
 # Copyright (c) 2026 FormKit Studio contributors
 """Inspect, audition and keep individual palette revisions. All changed materials remain editable."""
 
-import json
+from . import json_io as json
 
 import bpy
 from bpy.props import (

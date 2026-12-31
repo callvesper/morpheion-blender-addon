@@ -6,7 +6,7 @@ All scene and field ownership stays with the caller. No scene discovery,
 Python expressions, object names or character-specific rig conventions.
 """
 from math import radians
-import json
+from . import json_io as json
 import numpy as np
 from .core import check
 from .coupled import activation
