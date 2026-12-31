@@ -1,0 +1,15 @@
+{
+  "pixel_provenance": "ORIGINAL_CROP",
+  "files": {
+    "figure-guide.png": {
+      "pixel_provenance": "ORIGINAL_CROP",
+      "source": "Blender 4.5.16 LTS viewport capture, isolated profile, simplified procedural loft and built-in guide",
+      "sha256": "437083f1c5d6c1c8ca9a3a57778c6d2678e1b89e401b2ead10b289fa4be93737"
+    },
+    "morpheion-blender.png": {
+      "pixel_provenance": "ORIGINAL_CROP",
+      "source": "Blender 4.5.16 LTS viewport capture, isolated profile, knob fixture",
+      "sha256": "ec97e5d226846d8f19d31e9a2994a2fe961ee2147f225ba3f3740603f3bf14d1"
+    }
+  }
+}
