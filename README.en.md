@@ -1,17 +1,17 @@
 # morpheion-blender-addon
 
-[简体中文](README.md) · **English**　|　0.0.1 · Blender 4.5 · [GPL-3.0-or-later](LICENSE)
+[简体中文](README.md) · **English**　|　Blender 4.5 - 0.0.1 · [GPL-3.0-or-later](LICENSE)
 
-Two independently installable Blender add-ons. Browse both source directories under [plugins/](plugins/). Build the installation ZIPs locally. Neither add-on requires the CLI, Codex or DSH.
+Two independently installable Blender add-ons. Browse both source directories under [plugins/](plugins/). Neither add-on requires the CLI, Codex or DSH.
 
-| Add-on | Features | Local build output | Source |
+| Add-on | Features | Download | Source |
 |---|---|---|---|
-| Modeling tools | Lofting, surface editing, geometry measurement and review | `downloads/morpheion-blender-0.0.1.zip` | [morpheion_agentkit](plugins/morpheion_agentkit/) |
-| Figure guide | Look up proportions from known measurements and exchange regional presets | `downloads/figure-guide-0.0.1.zip` | [figure_guide](plugins/figure_guide/) |
+| Modeling tools | Lofting, surface editing, geometry measurement and review | [morpheion-blender-4.5-0.0.1.zip](https://github.com/callvesper/morpheion-blender-addon/releases/download/4.5-0.0.1/morpheion-blender-4.5-0.0.1.zip) | [morpheion_agentkit](plugins/morpheion_agentkit/) |
+| Figure guide | Look up proportions from known measurements and exchange regional presets | [figure-guide-4.5-0.0.1.zip](https://github.com/callvesper/morpheion-blender-addon/releases/download/4.5-0.0.1/figure-guide-4.5-0.0.1.zip) | [figure_guide](plugins/figure_guide/) |
 
 ## Installation
 
-1. Clone the repository and run `python3 -B build.py` from its root. This creates both installation ZIPs in the local `downloads/` directory.
+1. Download an add-on ZIP from the table or [Release 4.5-0.0.1](https://github.com/callvesper/morpheion-blender-addon/releases/tag/4.5-0.0.1). Keep it zipped. In `4.5-0.0.1`, the Blender version comes first, followed by the add-on version.
 2. In Blender 4.5, open **Edit → Preferences → Add-ons**. Choose **Install from Disk** from the top-right menu, select the ZIP and enable the add-on. Install each ZIP separately if you want both.
 3. Press `N` in the 3D Viewport and open the **造型台** tab. The interface uses Chinese labels. To try the main add-on, copy the [knob recipe](tests/fixtures/knob.json) into the loft tool in the 起稿 panel. The figure guide can be used without loading a character.
 
@@ -27,7 +27,7 @@ python3 -B build.py --check
 python3 -B test.py
 ```
 
-The first command rebuilds both ZIPs. The second checks their contents against the source files. For the third, put Blender on PATH or set `BLENDER` to its absolute executable path. The test uses temporary Blender preferences to install, enable and disable the add-ons. It checks guide exchange and creates, updates and reverts a loft.
+The first command builds both ZIPs in `downloads/`. The second checks their contents against the source files. For the third, put Blender on PATH or set `BLENDER` to its absolute executable path. The test uses temporary Blender preferences to install, enable and disable the add-ons. It checks guide exchange and creates, updates and reverts a loft.
 
 ## License and provenance
 

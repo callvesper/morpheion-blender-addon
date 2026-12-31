@@ -6,7 +6,7 @@ from pathlib import Path
 src = Path(__file__).resolve().parents[1]
 assert os.environ.get("BLENDER_USER_SCRIPTS") and os.environ.get("BLENDER_USER_CONFIG")
 assert "FINISHED" in bpy.ops.preferences.addon_install(
-    filepath=str(src / "downloads/figure-guide-0.0.1.zip")
+    filepath=str(src / "downloads/figure-guide-4.5-0.0.1.zip")
 )
 assert "FINISHED" in bpy.ops.preferences.addon_enable(module="figure_guide")
 import figure_guide as m
@@ -122,7 +122,7 @@ with tempfile.TemporaryDirectory() as tmp:
     ops.reset()
     assert p.style == "二次元游戏"
 assert "FINISHED" in bpy.ops.preferences.addon_install(
-    filepath=str(src / "downloads/morpheion-blender-0.0.1.zip")
+    filepath=str(src / "downloads/morpheion-blender-4.5-0.0.1.zip")
 )
 assert "FINISHED" in bpy.ops.preferences.addon_enable(module="morpheion_agentkit")
 import morpheion_agentkit

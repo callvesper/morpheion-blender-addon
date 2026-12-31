@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Build deterministic Blender 4.5 add-ons or verify committed ZIPs."""
+"""Build deterministic Blender 4.5 add-ons or verify local ZIPs."""
 import argparse
 import ast
 import hashlib
@@ -18,7 +18,10 @@ def pack(module):
     info = next(n.value for n in ast.parse(source).body
                 if isinstance(n, ast.Assign) and any(
                     isinstance(t, ast.Name) and t.id == "bl_info" for t in n.targets))
-    version = ".".join(map(str, ast.literal_eval(info)["version"]))
+    metadata = ast.literal_eval(info)
+    blender = ".".join(map(str, metadata["blender"][:2]))
+    addon = ".".join(map(str, metadata["version"]))
+    version = f"{blender}-{addon}"
     files = {n: (ROOT / n).read_bytes() for n in ("LICENSE", "NOTICE")}
     for path in sorted(folder.iterdir()):
         if path.suffix != ".py" and not (module == "figure_guide" and path.name == "catalog.json"):

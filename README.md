@@ -1,17 +1,17 @@
 # morpheion-blender-addon
 
-**简体中文** · [English](README.en.md)　|　0.0.1 · Blender 4.5 · [GPL-3.0-or-later](LICENSE)
+**简体中文** · [English](README.en.md)　|　Blender 4.5 - 0.0.1 · [GPL-3.0-or-later](LICENSE)
 
-两个可独立安装的 Blender 插件。两个插件的完整源码都在 [plugins/](plugins/)。安装包只在本地生成。使用插件无需安装命令行工具、Codex 或 DSH。
+两个可独立安装的 Blender 插件。两个插件的完整源码都在 [plugins/](plugins/)。使用插件无需安装命令行工具、Codex 或 DSH。
 
-| 插件 | 用途 | 本地构建产物 | 展开的源码 |
+| 插件 | 用途 | 安装包下载 | 展开的源码 |
 |---|---|---|---|
-| 造型台 | 截面放样、曲面调整、几何测量与复查 | `downloads/morpheion-blender-0.0.1.zip` | [morpheion_agentkit](plugins/morpheion_agentkit/) |
-| 人体结构建议 | 按已知尺寸查询参考比例，导入导出分区预制 | `downloads/figure-guide-0.0.1.zip` | [figure_guide](plugins/figure_guide/) |
+| 造型台 | 截面放样、曲面调整、几何测量与复查 | [morpheion-blender-4.5-0.0.1.zip](https://github.com/callvesper/morpheion-blender-addon/releases/download/4.5-0.0.1/morpheion-blender-4.5-0.0.1.zip) | [morpheion_agentkit](plugins/morpheion_agentkit/) |
+| 人体结构建议 | 按已知尺寸查询参考比例，导入导出分区预制 | [figure-guide-4.5-0.0.1.zip](https://github.com/callvesper/morpheion-blender-addon/releases/download/4.5-0.0.1/figure-guide-4.5-0.0.1.zip) | [figure_guide](plugins/figure_guide/) |
 
 ## 安装
 
-1. 克隆仓库，在根目录运行 `python3 -B build.py`。两个插件 ZIP 会生成在本机的 `downloads/` 目录。
+1. 从上表或 [Release 4.5-0.0.1](https://github.com/callvesper/morpheion-blender-addon/releases/tag/4.5-0.0.1) 下载插件 ZIP，无需解压。文件名中的 `4.5-0.0.1` 依次表示 Blender 版本和插件版本。
 2. 打开 Blender 4.5 的「编辑 → 偏好设置 → 插件」，从右上角菜单选「从磁盘安装」。选择一个插件 ZIP 并确认启用。需要两个插件时分开安装。
 3. 在 3D 视图按 `N`，打开「造型台」。主插件可在起稿面板粘贴[旋钮样例](tests/fixtures/knob.json)的 JSON 内容。人体结构建议可单独查询尺寸，无需打开角色文件。
 
@@ -27,7 +27,7 @@ python3 -B build.py --check
 python3 -B test.py
 ```
 
-第一条命令更新两个 ZIP，第二条逐项核对源码与包内文件。第三条要求 Blender 在 PATH 上，或设置 `BLENDER` 为可执行文件的绝对路径。测试使用临时用户目录，实际安装、启用和停用插件，并验证建议库交换与旋钮放样、更新、撤回。
+第一条命令在 `downloads/` 下生成两个 ZIP，第二条逐项核对源码与包内文件。第三条要求 Blender 在 PATH 上，或设置 `BLENDER` 为可执行文件的绝对路径。测试使用临时用户目录，实际安装、启用和停用插件，并验证建议库交换与旋钮放样、更新、撤回。
 
 ## 许可与来源
 
