@@ -1,36 +1,20 @@
-name: Publish Blender 4.5 - 0.0.1
+name: Retire Blender 4.5-0.0.1 release
 on:
-  workflow_dispatch:
   push:
     branches: [main]
     paths: ['.github/workflows/release.yml']
 permissions:
   contents: write
 jobs:
-  publish:
-    if: github.repository == 'callvesper/morpheion-blender-addon' && github.ref == 'refs/heads/main'
+  retire:
+    if: github.repository == 'callvesper/morpheion-blender-addon'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    env:
-      RELEASE_TAG: 4.5-0.0.1
+    timeout-minutes: 3
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: refs/tags/4.5-0.0.1
-          persist-credentials: false
-      - name: Build and verify both installers
-        run: |
-          test "$(git rev-parse HEAD)" = "50f3bcc7e3865f256620649326ca500c38bd8d7f"
-          python3 -B build.py
-          python3 -B build.py --check
-          cd downloads
-          sha256sum morpheion-blender-4.5-0.0.1.zip figure-guide-4.5-0.0.1.zip > SHA256SUMS
-      - name: Publish the tagged source and its installers
+      - name: Remove only the identified release and retain its Git tag
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then exit 0; fi
-          gh release create "$RELEASE_TAG" --verify-tag \
-            --title "Blender 4.5 - 0.0.1" --notes-file RELEASE.md \
-            downloads/morpheion-blender-4.5-0.0.1.zip \
-            downloads/figure-guide-4.5-0.0.1.zip downloads/SHA256SUMS
+          endpoint=repos/callvesper/morpheion-blender-addon/releases/505329322
+          test "$(gh api "$endpoint" --jq .tag_name)" = 4.5-0.0.1
+          gh api --method DELETE "$endpoint"
