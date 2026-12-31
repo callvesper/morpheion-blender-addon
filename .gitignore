@@ -1,0 +1,17 @@
+.work/
+__pycache__/
+*.pyc
+*.blend*
+.env*
+*.pem
+*.key
+*.log
+.ruff_cache/
+
+/downloads/
+*.zip
+*.tgz
+*.tar
+*.tar.gz
+*.7z
+*.rar

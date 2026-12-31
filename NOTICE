@@ -1,0 +1,18 @@
+morpheion-blender 0.0.1
+Copyright (c) 2026 FormKit Studio contributors
+
+This distribution of the two Blender add-ons and bundled data is free software.
+You may redistribute it and/or modify it under the terms of the GNU General
+Public License as published by the Free Software Foundation, either version 3
+of the License, or (at your option) any later version.
+
+It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY,
+without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
+PURPOSE. See LICENSE for the full text.
+
+Based on the standalone Blender add-on sources from morpheion-agentkit
+at 9e6ed75. This separate edition adds GPL notices, updates the display
+name and provides standalone packaging and tests. The existing Blender module
+identifiers are retained for compatibility. This grant applies to this
+distribution only and does not change the licensing of the separate CLI,
+agent integrations, or character artwork.
