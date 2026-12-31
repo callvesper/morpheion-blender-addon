@@ -40,30 +40,21 @@ Open **造型台 → 人体结构建议**. Select **二次元游戏 → 女性 �
 This measures the widest lateral span below the waist, including the upper thighs. Hip circumference is a separate measurement. The simplified loft illustrates the contour. The figures come from the catalog, and the query leaves the mesh untouched. Artists decide how closely those proportions suit their design.
 
 <a id="build"></a>
-## Build and install
+## Build and install from source
 
-Build from source using the commands below. If you download the repository as an archive, extract it first. Keep the two generated installer ZIPs intact.
-
-| Installer | Blender module |
-|---|---|
-| `downloads/morpheion-blender-4.5-0.0.1.zip` | `morpheion_agentkit` |
-| `downloads/figure-guide-4.5-0.0.1.zip` | `figure_guide` |
-
-The filenames list the Blender version first (`4.5`) and the add-on version second (`0.0.1`). Back up your settings and disable older copies of the same modules before upgrading.
-
-In Blender 4.5, open **Edit → Preferences → Add-ons → Install from Disk**. Select and enable each ZIP you need. In the 3D Viewport, press `N` and open the **造型台** tab.
-
-### Build and verify
-
-Run from the repository root with Python 3.11 or later. On Windows, use `python` instead of `python3` if needed.
+The GitHub repository contains no prebuilt add-ons or installers. With Git, Python 3.11 or later and Blender 4.5 installed, run the following commands in a terminal. On Windows, use `python` in place of `python3` if needed.
 
 ```bash
+git clone https://github.com/callvesper/morpheion-blender-addon.git
+cd morpheion-blender-addon
 python3 -B build.py
-python3 -B build.py --check
-python3 -B test.py
 ```
 
-The first command builds both ZIPs in `downloads/`. The second checks their contents against the source files. For the third, put Blender on PATH or set `BLENDER` to its absolute executable path. The test uses temporary Blender preferences to install, enable and disable the add-ons. It checks guide exchange and creates, updates and reverts a loft.
+The build script creates `downloads/` in the local repository root. This directory is absent from a fresh clone and requires no manual setup.
+
+1. In Blender 4.5, open **Edit → Preferences → Add-ons** and choose **Install from Disk** from the top-right menu.
+2. In the newly created `downloads/` directory, select the ZIP starting with `morpheion-blender-` for the modeling workbench or `figure-guide-` for the figure guide. Keep each ZIP intact and install the add-ons separately.
+3. Enable the add-on and press `N` in the 3D Viewport to open the **造型台** tab.
 
 ## JSON compatibility
 
@@ -71,4 +62,4 @@ Use ASCII keys in all new recipes and reports. The [knob example](tests/fixtures
 
 ## License and provenance
 
-This project derives from the two standalone add-ons in [morpheion-agentkit](https://github.com/callvesper/morpheion-agentkit) 0.0.1. The source, bundled parameters, tests and packages are available under the [GNU GPL version 3 or any later version](LICENSE). See [NOTICE](NOTICE) for attribution, changes and scope. Character files, trained weights and personal settings are excluded.
+This project derives from the two standalone add-ons in [morpheion-agentkit](https://github.com/callvesper/morpheion-agentkit) 0.0.1. The source, bundled parameters and tests are available under the [GNU GPL version 3 or any later version](LICENSE). See [NOTICE](NOTICE) for attribution, changes and scope. Character files, trained weights and personal settings are excluded.

@@ -40,30 +40,21 @@
 这里量的是从腰部向下、包含大腿上段的最大左右跨度。它与臀围是不同的测量项目。图中简化试件用于说明轮廓，数值来自参考库。查询不会自动修改网格。角色风格和有意夸张的比例仍由建模者决定。
 
 <a id="build"></a>
-## 构建与安装
+## 从源码构建并安装
 
-当前从源码构建。克隆本仓库或下载并解压源码，在仓库根目录运行下方构建命令。生成的两个安装包无需解压。
-
-| 安装包 | Blender 模块名 |
-|---|---|
-| `downloads/morpheion-blender-4.5-0.0.1.zip` | `morpheion_agentkit` |
-| `downloads/figure-guide-4.5-0.0.1.zip` | `figure_guide` |
-
-文件名中的 `4.5` 表示 Blender 版本，`0.0.1` 表示插件版本。若已安装同名模块，请先备份设置并停用旧版。
-
-在 Blender 4.5 打开「编辑 → 偏好设置 → 插件 → 从磁盘安装」，逐个选择所需 ZIP 并启用。在 3D 视图按 `N`，打开「造型台」标签页。
-
-### 从源码构建
-
-在仓库根目录使用 Python 3.11 或更高版本。Windows 上可将 `python3` 换成 `python`。
+GitHub 仓库不提供预编译插件或安装包。准备好 Git、Python 3.11 或更高版本和 Blender 4.5，然后在终端运行以下命令。Windows 上可将 `python3` 换成 `python`。
 
 ```bash
+git clone https://github.com/callvesper/morpheion-blender-addon.git
+cd morpheion-blender-addon
 python3 -B build.py
-python3 -B build.py --check
-python3 -B test.py
 ```
 
-第一条命令在 `downloads/` 下生成两个 ZIP，第二条逐项核对源码与包内文件。第三条要求 Blender 在 PATH 上，或设置 `BLENDER` 为可执行文件的绝对路径。测试使用临时用户目录，实际安装、启用和停用插件，并验证建议库交换与旋钮放样、更新、撤回。
+构建成功后，脚本会在本地仓库根目录自动创建 `downloads/`。刚克隆时没有这个目录是正常的，无需手动创建。
+
+1. 在 Blender 4.5 中打开「编辑 → 偏好设置 → 插件」，从右上角菜单选择「从磁盘安装」。
+2. 进入本地生成的 `downloads/`，选择以 `morpheion-blender-` 开头的 ZIP 安装造型台，或选择以 `figure-guide-` 开头的 ZIP 安装人体结构建议。保留 ZIP 原样，两个插件分别安装。
+3. 启用插件，在 3D 视图按 `N` 打开「造型台」标签页。
 
 ## JSON 配方兼容
 
@@ -71,4 +62,4 @@ python3 -B test.py
 
 ## 许可与来源
 
-本项目基于 [morpheion-agentkit](https://github.com/callvesper/morpheion-agentkit) 0.0.1 的两个独立插件。源码、内置参数、测试和发行包按 [GNU GPL 第 3 版或任何后续版本](LICENSE) 提供。版权声明、变更和范围见 [NOTICE](NOTICE)。不包含角色工程、模型、训练权重或个人配置。
+本项目基于 [morpheion-agentkit](https://github.com/callvesper/morpheion-agentkit) 0.0.1 的两个独立插件。源码、内置参数和测试按 [GNU GPL 第 3 版或任何后续版本](LICENSE) 提供。版权声明、变更和范围见 [NOTICE](NOTICE)。不包含角色工程、模型、训练权重或个人配置。
