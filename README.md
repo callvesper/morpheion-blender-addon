@@ -6,7 +6,7 @@
 
 | 插件 | 用途 | 安装包下载 | 展开的源码 |
 |---|---|---|---|
-| 造型台 | 截面放样、曲面调整、几何测量与复查 | [morpheion-blender-4.5-0.0.1.zip](https://github.com/callvesper/morpheion-blender-addon/releases/download/4.5-0.0.1/morpheion-blender-4.5-0.0.1.zip) | [morpheion_agentkit](plugins/morpheion_agentkit/) |
+| 造型台 | 截面放样、曲面调整、几何测量与复查 | [morpheion-blender-4.5-0.0.1.zip](https://github.com/callvesper/morpheion-blender-addon/releases/download/4.5-0.0.1/morpheion-blender-4.5-0.0.1.zip) | [morpheion_blender](plugins/morpheion_blender/) |
 | 人体结构建议 | 按已知尺寸查询参考比例，导入导出分区预制 | [figure-guide-4.5-0.0.1.zip](https://github.com/callvesper/morpheion-blender-addon/releases/download/4.5-0.0.1/figure-guide-4.5-0.0.1.zip) | [figure_guide](plugins/figure_guide/) |
 
 ## 安装

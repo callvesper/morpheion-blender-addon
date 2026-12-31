@@ -13,7 +13,8 @@ PACKAGES = {"morpheion_agentkit": "morpheion-blender", "figure_guide": "figure-g
 
 
 def pack(module):
-    folder = ROOT / "plugins" / module
+    # Keep the installed module name stable across source directory renames.
+    folder = ROOT / "plugins" / ("morpheion_blender" if module == "morpheion_agentkit" else module)
     source = (folder / "__init__.py").read_text("utf-8")
     info = next(n.value for n in ast.parse(source).body
                 if isinstance(n, ast.Assign) and any(

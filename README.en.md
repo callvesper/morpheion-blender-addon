@@ -6,7 +6,7 @@ Two independently installable Blender add-ons. Browse both source directories un
 
 | Add-on | Features | Download | Source |
 |---|---|---|---|
-| Modeling tools | Lofting, surface editing, geometry measurement and review | [morpheion-blender-4.5-0.0.1.zip](https://github.com/callvesper/morpheion-blender-addon/releases/download/4.5-0.0.1/morpheion-blender-4.5-0.0.1.zip) | [morpheion_agentkit](plugins/morpheion_agentkit/) |
+| Modeling tools | Lofting, surface editing, geometry measurement and review | [morpheion-blender-4.5-0.0.1.zip](https://github.com/callvesper/morpheion-blender-addon/releases/download/4.5-0.0.1/morpheion-blender-4.5-0.0.1.zip) | [morpheion_blender](plugins/morpheion_blender/) |
 | Figure guide | Look up proportions from known measurements and exchange regional presets | [figure-guide-4.5-0.0.1.zip](https://github.com/callvesper/morpheion-blender-addon/releases/download/4.5-0.0.1/figure-guide-4.5-0.0.1.zip) | [figure_guide](plugins/figure_guide/) |
 
 ## Installation
